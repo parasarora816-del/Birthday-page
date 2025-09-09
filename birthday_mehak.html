@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Birthday Mehak!</title>
+<style>
+/* Reset and base */
+* {
+box-sizing: border-box;
+}
+body, html {
+margin:0; padding:0; height:100%;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: linear-gradient(135deg, #ffc0cb 0%, #ff99cc 25%, #ff69b4 50%, #ff1493 75%, #c71585 100%); /* Soft magenta to deep pink gradient for a romantic, special feel */
+display: flex;
+justify-content: center;
+align-items: center;
+overflow-x: hidden;
+color: #333;
+position: relative;
+}
+/* Floating hearts animation for personalization */
+body::before, body::after {
+content: '♥';
+position: absolute;
+font-size: 24px;
+color: #ff69b4;
+opacity: 0.3;
+animation: floatHearts 10s infinite ease-in-out;
+user-select: none;
+}
+body::before {
+top: 20%;
+left: 10%;
+animation-delay: 0s;
+}
+body::after {
+top: 60%;
+right: 15%;
+animation-delay: 5s;
+font-size: 20px;
+}
+@keyframes floatHearts {
+0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+25% { transform: translateY(-20px) rotate(15deg); opacity: 0.6; }
+50% { transform: translateY(-40px) rotate(-15deg); opacity: 0.3; }
+75% { transform: translateY(-60px) rotate(10deg); opacity: 0.5; }
+}
+#app {
+width: 90vw;
+max-width: 480px;
+min-height: 320px;
+background: linear-gradient(145deg, #ffffff 0%, #fce4ec 50%, #ffffff 100%); /* Elegant white with pink accents */
+border-radius: 30px;
+box-shadow: 0 20px 50px rgba(255, 105, 180, 0.4), inset 0 0 10px rgba(255, 105, 180, 0.1);
+padding: 40px 25px;
+text-align: center;
+position: relative;
+user-select: none;
+border: 2px solid #ff69b4; /* Pink border to add a touch of glamour */
+}
+button, .clickable {
+cursor: pointer;
+user-select: none;
+}
+/* Step 1: Invitation Card */
+#invitation {
+display: flex;
+flex-direction: column;
+justify-content: center;
+height: 100%;
+}
+#invitation h1 {
+font-size: 2.8rem;
+margin-bottom: 0.3em;
+color: #c71585; /* Deep pink for intensity */
+font-weight: 800;
+letter-spacing: 0.1em;
+text-shadow: 2px 2px 4px rgba(199, 21, 133, 0.3);
+}
+#invitation p {
+font-size: 1.2rem;
+margin-bottom: 2em;
+color: #555;
+font-style: italic;
+}
+#invitation .name-link {
+font-size: 2.5rem;
+font-weight: 700;
+color: #ff1493;
+text-decoration: underline;
+display: inline-block;
+padding: 0.4em 0.8em;
+border-radius: 15px;
+transition: all 0.4s ease;
+box-shadow: 0 0 10px rgba(255, 20, 147, 0.3);
+}
+#invitation .name-link:hover {
+background: linear-gradient(to right, #ff69b4, #ff1493);
+color: white;
+transform: scale(1.05);
+box-shadow: 0 0 20px rgba(255, 20, 147, 0.5);
+}
+/* Step 2: Cake with candles - enhanced with more details */
+#cake-container {
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+#cake {
+position: relative;
+width: 240px;
+height: 200px;
+background: linear-gradient(to bottom, #ffb6c1, #dc143c); /* Gradient for icing effect */
+border-radius: 0 0 50px 50px;
+box-shadow: inset 0 -10px 20px #b22222, 0 5px 15px rgba(220, 20, 60, 0.3);
+margin-bottom: 50px;
+border: 3px solid #fff; /* White border for outline */
+}
+/* Cake layers with more frosting */
+#cake::before {
+content: "";
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 50px;
+background: linear-gradient(to bottom, #ffb6c1, #ff69b4);
+border-radius: 50px 50px 0 0;
+box-shadow: inset 0 5px 10px #d87093;
+}
+/* Sprinkles on cake */
+#cake::after {
+content: '';
+position: absolute;
+top: 10px;
+left: 15px;
+width: 6px; height: 6px;
+background: #ff1493;
+border-radius: 50%;
+box-shadow:
+20px 10px 0 #ff69b4,
+40px 15px 0 #ffb6c1,
+30px 30px 0 #e91e63,
+50px 25px 0 #ff1493,
+10px 40px 0 #c71585;
+}
+/* Candles container */
+#candles {
+position: absolute;
+top: -70px;
+left: 50%;
+transform: translateX(-50%);
+display: flex;
+gap: 20px;
+}
+/* Single candle - made taller and more elegant */
+.candle {
+position: relative;
+width: 16px;
+height: 70px;
+background: #fff;
+border: 1px solid #ccc;
+border-radius: 4px;
+box-shadow: inset 0 2px 4px #999;
+cursor: pointer;
+}
+/* Candle wick */
+.candle::before {
+content: "";
+position: absolute;
+top: -8px;
+left: 50%;
+transform: translateX(-50%);
+width: 3px;
+height: 8px;
+background: #333;
+border-radius: 2px;
+}
+/* Flame */
+.flame {
+position: absolute;
+top: -32px;
+left: 50%;
+transform: translateX(-50%);
+width: 16px;
+height: 32px;
+pointer-events: none;
+}
+/* Flame shape with two layers */
+.flame .inner-flame {
+position: absolute;
+bottom: 0;
+left: 50%;
+transform: translateX(-50%);
+width: 10px;
+height: 20px;
+background: radial-gradient(circle at center, #fff100 0%, #ffb800 70%, transparent 100%);
+border-radius: 50% 50% 50% 50% / 100% 100% 0 0;
+filter: drop-shadow(0 0 4px #ffb800);
+animation: flicker 1.5s infinite ease-in-out;
+}
+.flame .outer-flame {
+position: absolute;
+bottom: 0;
+left: 50%;
+transform: translateX(-50%);
+width: 16px;
+height: 32px;
+background: radial-gradient(circle at center, #fff, #ffb800 60%, transparent 100%);
+border-radius: 50% 50% 50% 50% / 100% 100% 0 0;
+filter: drop-shadow(0 0 8px #ffb800);
+animation: flickerOuter 1.5s infinite ease-in-out;
+}
+@keyframes flicker {
+0%, 100% { transform: translateX(-50%) scaleY(1) scaleX(1); opacity: 1; }
+25% { transform: translateX(-50%) scaleY(1.2) scaleX(0.8); opacity: 0.9; }
+50% { transform: translateX(-50%) scaleY(1.1) scaleX(1.1); opacity: 0.8; }
+75% { transform: translateX(-50%) scaleY(0.9) scaleX(1.0); opacity: 0.95; }
+}
+@keyframes flickerOuter {
+0%, 100% { transform: translateX(-50%) scaleY(1) scaleX(1); opacity: 0.8; }
+25% { transform: translateX(-50%) scaleY(1.3) scaleX(0.7); opacity: 0.6; }
+50% { transform: translateX(-50%) scaleY(1.0) scaleX(1.2); opacity: 0.7; }
+75% { transform: translateX(-50%) scaleY(0.95) scaleX(0.9); opacity: 0.85; }
+}
+/* Step 3: Gift */
+#gift-container {
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+#gift {
+width: 160px;
+height: 160px;
+background: linear-gradient(135deg, #ff69b4, #ff1493);
+border-radius: 25px;
+position: relative;
+cursor: pointer;
+box-shadow: inset 0 0 20px #c71585, 0 8px 20px rgba(255, 20, 147, 0.5);
+transition: all 0.4s ease;
+border: 3px solid #fff;
+}
+#gift:hover {
+transform: scale(1.1) rotate(2deg);
+box-shadow: inset 0 0 30px #e91e63, 0 12px 30px rgba(255, 20, 147, 0.6);
+}
+/* Ribbon vertical */
+#gift::before {
+content: "";
+position: absolute;
+top: 0; bottom: 0;
+left: 50%;
+width: 25px;
+background: #fff;
+transform: translateX(-50%);
+border-radius: 12px;
+box-shadow: inset 0 0 5px #ccc;
+}
+/* Ribbon horizontal */
+#gift::after {
+content: "";
+position: absolute;
+top: 50%;
+left: 0; right: 0;
+height: 25px;
+background: #fff;
+transform: translateY(-50%);
+border-radius: 12px;
+box-shadow: inset 0 0 5px #ccc;
+}
+/* Bow */
+.bow {
+position: absolute;
+top: 15px;
+left: 50%;
+width: 70px;
+height: 50px;
+transform: translateX(-50%);
+}
+.bow > div {
+position: absolute;
+width: 35px;
+height: 50px;
+background: #fff;
+border-radius: 50% 50% 0 0;
+top: 0;
+box-shadow: inset 0 0 5px #ccc;
+}
+.bow > .left {
+left: 0;
+transform: rotate(-35deg);
+transform-origin: bottom right;
+}
+.bow > .right {
+right: 0;
+transform: rotate(35deg);
+transform-origin: bottom left;
+}
+/* Optional sparkle effect on gift */
+#gift .sparkle {
+position: absolute;
+width: 4px;
+height: 4px;
+background: #fff;
+border-radius: 50%;
+animation: sparkle 2s infinite ease-in-out;
+}
+.sparkle:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+.sparkle:nth-child(2) { top: 20%; right: 15%; animation-delay: 0.5s; }
+.sparkle:nth-child(3) { bottom: 10%; left: 20%; animation-delay: 1s; }
+@keyframes sparkle {
+0%, 100% { opacity: 0; transform: scale(0); }
+50% { opacity: 1; transform: scale(1); }
+}
+/* Step 4: Greeting message */
+#greeting {
+font-size: 1.3rem;
+color: #c71585;
+line-height: 1.6;
+white-space: pre-line;
+text-shadow: 1px 1px 3px rgba(199, 21, 133, 0.3);
+font-weight: 500;
+}
+/* Fade in/out animations with longer duration for elegance */
+.fade-in {
+animation: fadeIn 1s ease forwards;
+}
+.fade-out {
+animation: fadeOut 1s ease forwards;
+}
+@keyframes fadeIn {
+from {opacity: 0; transform: translateY(20px);}
+to {opacity: 1; transform: translateY(0);}
+}
+@keyframes fadeOut {
+from {opacity: 1; transform: translateY(0);}
+to {opacity: 0; transform: translateY(-20px);}
+}
+/* Responsive */
+@media (max-width: 400px) {
+#app {
+padding: 30px 20px;
+}
+#invitation h1 {
+font-size: 2rem;
+}
+#invitation .name-link {
+font-size: 2rem;
+}
+#cake {
+width: 200px;
+height: 160px;
+}
+#candles {
+top: -55px;
+gap: 16px;
+}
+.candle {
+width: 14px;
+height: 60px;
+}
+#gift {
+width: 140px;
+height: 140px;
+}
+}
+</style>
+</head>
+<body>
+<div id="app" role="main" aria-live="polite" aria-atomic="true">
+<!-- Content will be injected here by JS -->
+</div>
+
+<script>
+// Steps:
+// 1: Invitation card with clickable "Mehak"
+// 2: Cake with burning candles
+// 3: On candle click: stop flames, play song
+// 4: Show gift
+// 5: On gift click: show greeting message
+
+const app = document.getElementById('app');
+
+// Use a reliable Happy Birthday audio URL (Creative Commons)
+const happyBirthdayAudioURL = "https://drive.google.com/file/d/1h0V9utp7qO1sYMaIZu3EmqR0N1Ob76m7/view?usp=sharing";
+
+let audioPlaying = false;
+let audio;
+
+// Add sparkle to gift for extra magic
+function addGiftSparkles() {
+const gift = document.querySelector('#gift');
+if (gift) {
+for (let i = 1; i <= 3; i++) {
+const sparkle = document.createElement('div');
+sparkle.classList.add('sparkle');
+gift.appendChild(sparkle);
+}
+}
+}
+
+// Transition functions
+function transitionToCake() {
+renderCake();
+}
+function transitionToGift() {
+renderGift();
+addGiftSparkles(); // Add sparkles when gift appears
+}
+function transitionToGreeting() {
+renderGreeting();
+}
+
+// Initial render
+window.onload = function() {
+renderInvitation();
+};
+
+// Step 1: Invitation card HTML
+function renderInvitation() {
+app.innerHTML = `
+<section id="invitation" tabindex="0" aria-label="Birthday invitation card" class="fade-in">
+<h1>You're Invited!</h1>
+<p>Click on your name to open your special birthday surprise.</p>
+<span class="name-link clickable" role="button" tabindex="0" aria-pressed="false" aria-label="Click to open birthday surprise for Mehak">Mehak</span>
+</section>
+`;
+const nameLink = app.querySelector('.name-link');
+nameLink.addEventListener('click', () => {
+nameLink.setAttribute('aria-pressed', 'true');
+transitionToCake();
+});
+// Keyboard accessibility
+nameLink.addEventListener('keydown', e => {
+if(e.key === 'Enter' || e.key === ' ') {
+e.preventDefault();
+nameLink.click();
+}
+});
+}
+
+// Step 2: Cake with candles HTML
+function renderCake() {
+app.innerHTML = `
+<section id="cake-container" tabindex="0" aria-label="Birthday cake with candles" class="fade-in">
+<div id="cake" aria-describedby="cake-desc">
+<div id="candles" role="list" aria-label="Candles on the cake">
+<div class="candle" role="listitem" tabindex="0" aria-label="Candle 1, click to blow out"></div>
+<div class="candle" role="listitem" tabindex="0" aria-label="Candle 2, click to blow out"></div>
+<div class="candle" role="listitem" tabindex="0" aria-label="Candle 3, click to blow out"></div>
+<div class="candle" role="listitem" tabindex="0" aria-label="Candle 4, click to blow out"></div>
+<div class="candle" role="listitem" tabindex="0" aria-label="Candle 5, click to blow out"></div>
+</div>
+</div>
+<p id="cake-desc" style="margin-top: 1em; font-style: italic; color: #c71585;">Click on any candle to blow them out and start the birthday celebration!</p>
+</section>
+`;
+
+// Add flames inside each candle
+const candles = app.querySelectorAll('.candle');
+candles.forEach(candle => {
+const flame = document.createElement('div');
+flame.classList.add('flame');
+flame.innerHTML = `
+<div class="outer-flame"></div>
+<div class="inner-flame"></div>
+`;
+candle.appendChild(flame);
+});
+
+// Add event listeners to each candle
+candles.forEach(candle => {
+candle.addEventListener('click', blowOutCandles);
+candle.addEventListener('keydown', e => {
+if(e.key === 'Enter' || e.key === ' ') {
+e.preventDefault();
+blowOutCandles();
+}
+});
+});
+}
+
+// Step 3: Blow out candles, stop flame animation, play song
+function blowOutCandles() {
+if(audioPlaying) return; // prevent multiple clicks
+
+audioPlaying = true;
+
+// Stop flame animations and fade out
+const flames = app.querySelectorAll('.flame');
+flames.forEach(flame => {
+flame.style.animationPlayState = 'paused';
+flame.style.transition = 'opacity 2s ease';
+flame.style.opacity = '0';
+});
+
+// ✅ Play happy birthday song immediately on click
+try {
+audio = new Audio(happyBirthdayAudioURL);
+audio.volume = 0.5;
+
+audio.play().then(() => {
+console.log("Birthday song is playing 🎶");
+}).catch(err => {
+console.warn("Audio was blocked:", err);
+alert("Please tap the screen to allow sound 🎵");
+});
+
+// Move to gift after the song ends
+audio.addEventListener("ended", () => {
+transitionToGift();
+});
+
+} catch (e) {
+console.warn("Audio not supported.");
+transitionToGift(); // fallback
+}
+// Safety timeout just in case
+setTimeout(() => {
+transitionToGift();
+}, 12000); // 5 sec for full song
+}
+
+// Step 4: Show gift
+function renderGift() {
+app.innerHTML = `
+<section id="gift-container" tabindex="0" aria-label="Birthday gift" class="fade-in">
+<div id="gift" role="button" tabindex="0" aria-pressed="false" aria-label="Click to open your birthday gift">
+<div class="bow">
+<div class="left"></div>
+<div class="right"></div>
+</div>
+</div>
+<p style="margin-top: 1em; font-style: italic; color: #c71585;">Click the gift to open your birthday wishes!</p>
+</section>
+`;
+
+const gift = app.querySelector('#gift');
+gift.addEventListener('click', () => {
+gift.setAttribute('aria-pressed', 'true');
+transitionToGreeting();
+});
+gift.addEventListener('keydown', e => {
+if(e.key === 'Enter' || e.key === ' ') {
+e.preventDefault();
+gift.click();
+}
+});
+}
+
+// Step 5: Show greeting message with compliments
+function renderGreeting() {
+app.innerHTML = `
+<section id="greeting" tabindex="0" aria-label="Birthday greeting message" class="fade-in">
+Dear Mehak,
+
+Wishing you a very Happy Birthday! 🎉
+
+I know I can't be there to celebrate with you in person, but my heart is right there with you on this special day.
+
+You are a wonderful person — kind, beautiful inside and out, and truly unforgettable.
+
+May this year bring you endless joy, love, and success.
+
+Keep shining and smiling, because you light up the world around you.
+
+Happy Birthday once again, Mehak! You deserve all the happiness in the world. ❤️
+</section>
+`;
+}
+</script>
+</body>
+</html>
+</content>
+</create_file>
